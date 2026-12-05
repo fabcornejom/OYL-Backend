@@ -5,13 +5,13 @@ Backend académico de **DSY1105 — Desarrollo de Aplicaciones Móviles**, Duoc 
 | Recurso | Ubicación |
 |---|---|
 | Backend | [fabcornejom/OYL-Backend](https://github.com/fabcornejom/OYL-Backend) |
-| Android y pruebas del cliente | [APP_Movil_Frutos, desarrollo-marco](https://github.com/AcxelGonzalez/APP_Movil_Frutos/tree/desarrollo-marco) |
+| Android y pruebas del cliente | [APP_Movil_Frutos, main](https://github.com/AcxelGonzalez/APP_Movil_Frutos/tree/main) |
 | Gestión | [Tablero Trello registrado por el equipo](https://trello.com/b/CZow21QV/proyecto-app) |
 | Colección existente | [oyl_backend.postman_collection.json](oyl_backend.postman_collection.json) |
 
 **Equipo:** Acxel González, Kerly Dugarte, Marco Carrasco y Fabián Cornejo. **Docente:** Cristian Gomez Vega.
 
-Esta guía describe `desarrollo-marco`, con lógica revisada hasta `b2c148e`. Los comandos son para un entorno académico local. No se debe asumir que `main` o `desarrollo` contienen los mismos avances sin comparar sus revisiones.
+Esta guía documenta la entrega publicada en `main`, revisada el 5 de diciembre de 2026 a partir de `ea50f88`. Los comandos son para un entorno académico local. Las correcciones se preparan en ramas de trabajo y se integran a `main` mediante revisión; no editar directamente la rama de entrega.
 
 ## Contenido
 
@@ -149,7 +149,7 @@ Ejemplos PowerShell desde la raíz del backend. Requisitos: Git, Docker Desktop/
 ### 1. Obtener la rama y comprobar herramientas
 
 ```powershell
-git clone --branch desarrollo-marco https://github.com/fabcornejom/OYL-Backend.git
+git clone --branch main https://github.com/fabcornejom/OYL-Backend.git
 cd OYL-Backend
 git status
 java -version
@@ -369,7 +369,7 @@ Cancelación devuelve `pedidoId`, `usuarioId`, `estado` y `mensaje`. El DELETE d
 | 409 | Duplicado, transición/conflicto o clave reutilizada con otro contenido |
 | 5xx/timeout | Fallo de servicio o respuesta incierta; conservar la identidad de la operación |
 
-Los resultados de negocio durables también pueden venir dentro de HTTP satisfactorio. No realizar reintentos ciegos por código HTTP. La colección Postman existente es material auxiliar: revisar autenticación, UUID y rutas contra esta tabla antes de ejecutar solicitudes que escriban datos.
+Los resultados de negocio durables también pueden venir dentro de HTTP satisfactorio. No realizar reintentos ciegos por código HTTP. La colección Postman incluye los 29 métodos HTTP, autenticación por rol y claves persistentes para las operaciones recuperables. Antes de ejecutar escrituras, utilizar un entorno de demostración y completar las variables de IDs. Los ejemplos internos requieren la credencial de servicio; no se distribuye a Android.
 
 ## Integración con Android
 
@@ -422,7 +422,9 @@ La validación dejó una cuenta QA, dos productos (uno con baja lógica), un ped
 
 Para reconstruir código sin borrar datos: `docker compose up -d --build`. Para detener conservando datos: `docker compose stop`. Revisar logs sin publicar datos personales ni secretos.
 
-Pendientes de comprobación: instalación completa en entorno limpio, concurrencia entre dos teléfonos y corte físico de red durante envío. El entorno usa HTTP, semillas académicas y credenciales locales definidas en Compose; no se presenta como despliegue productivo.
+Validación adicional del **05-12-2026**, sobre `main` y bases QA nuevas: instalación limpia con las tres migraciones manuales, registro, compra, cancelación, movimientos, preparación con QR físico y entrega. La foto tomada/seleccionada desde Samsung se descargó desde un segundo Android (emulador). Pasaron 12 comprobaciones HTTP de autorización, concurrencia sobre la última unidad, repetición sin doble efecto y recuperación tras interrumpir TCP después de transmitir la solicitud. No son pruebas unitarias Java ni equivalen a dos teléfonos físicos comprando simultáneamente o a extraer el cable USB. Se preservaron los volúmenes y la aplicación originales.
+
+El entorno usa HTTP, semillas académicas y credenciales locales definidas en Compose; no se presenta como despliegue productivo.
 
 ## Estructura y colaboración
 
@@ -439,6 +441,23 @@ ms-usuarios/             Maven Wrapper, Dockerfile, código y recursos
 
 Cada microservicio contiene controladores HTTP, servicios, modelos, repositorios y configuración de seguridad; productos y pedidos tienen registros SQL aditivos además de las entidades JPA.
 
-Trabajar Android/backend en repositorios separados y coordinar cambios de contrato. Revisar `git status`, hacer fetch y comparar ramas antes de integrar. Los commits y push de este trabajo van únicamente a **`desarrollo-marco`**; la integración a `desarrollo` se revisa mediante el procedimiento del equipo, sin push forzado.
+La entrega estable se consulta en **`main`**. Trabajar Android/backend en repositorios separados y coordinar cambios de contrato. Crear los cambios en la rama individual, revisar `git status`, hacer fetch y comparar antes de integrar mediante PR a `desarrollo` y luego a `main`, según la revisión del equipo. No utilizar push forzado como procedimiento de integración.
 
-El enlace Trello es el registrado por el equipo; su acceso y una captura actual del tablero deben comprobarse para la entrega. No se incluyen claves, respaldos ni datos privados en el README.
+La [captura de Trello de la entrega Android](https://github.com/AcxelGonzalez/APP_Movil_Frutos/blob/main/entrega/evidencia_trello.png) muestra la distribución de tareas. La [enumeración de pantallas y vistas](https://github.com/AcxelGonzalez/APP_Movil_Frutos/blob/main/README.md#pantallas-y-vistas-desarrolladas) se mantiene en el README del frontend para evitar dos inventarios divergentes. No se incluyen claves, respaldos ni identificadores personales en este README.
+
+
+## Uso de la colección Postman
+
+Importar `oyl_backend.postman_collection.json` en Postman. Los servicios por defecto son
+`http://localhost:8081`, `http://localhost:8082` y `http://localhost:8083`.
+
+1. Ejecutar los logins de administrador y cliente; sus scripts guardan los tokens en variables de la colección.
+2. Usar únicamente registros ficticios. Las variables de IDs comienzan vacías para evitar operar sobre datos existentes por accidente.
+3. Crear un producto de prueba para completar `productoId` y su precio; crear una cuenta QA si se va a probar su eliminación.
+4. Compra envía `Idempotency-Key` y `precioEsperado`. Consultar o continuar conserva la misma clave y cuerpo. No generar una nueva clave después de un timeout.
+5. Movimiento utiliza un UUID guardado. La consulta GET no inicia ni repite movimientos.
+6. Para multipart, seleccionar un archivo JPG/PNG en el campo `foto`.
+7. Los endpoints internos están separados y deshabilitados mientras `stockServiceToken` esté vacío. No copiar esa credencial ni tokens a capturas o exportaciones.
+
+No ejecutar toda la colección a ciegas: incluye escrituras, cancelaciones y bajas. Ejecutar
+cada flujo con sus precondiciones y revisar los resultados antes de continuar.

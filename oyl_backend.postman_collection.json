@@ -1,397 +1,1609 @@
 {
   "info": {
-    "_postman_id": "b862d3c3-cdde-423f-a959-a4f407e7ebc0",
-    "name": "oyl_backend",
+    "name": "OYL Frutos Secos — Contratos main",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "54960828",
-    "_collection_link": "https://go.postman.co/collection/54960828-b862d3c3-cdde-423f-a959-a4f407e7ebc0?source=collection_link"
+    "description": "29 métodos HTTP del backend. Solo demostración: contiene escrituras y bajas. Ejecutar por flujo y revisar las precondiciones, no Run collection a ciegas. Las credenciales iniciales admin/admin y cliente/cliente son las semillas académicas del código. Vaciar tokens y la credencial interna antes de exportar. No se incorporan claves ni tokens reales."
   },
-  "item": [
+  "variable": [
     {
-      "name": "Producto",
-      "item": [
-        {
-          "name": "crear producto",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"nombre\": \"Nueces\",\r\n  \"codigo\": \"OYL-002\",\r\n  \"categoria\": \"Frutos secos\",\r\n  \"descripcion\": \"Nueces mariposa sin cáscara\",\r\n  \"presentacion\": \"Bolsa de 500 g\",\r\n  \"precio\": 5990,\r\n  \"stock\": 3,\r\n  \"stockMinimo\": 2,\r\n  \"disponible\": true\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://localhost:8081/api/productos",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8081",
-              "path": [
-                "api",
-                "productos"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "listar",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8081/api/productos",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8081",
-              "path": [
-                "api",
-                "productos"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "buscar por id",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8081/api/productos/1",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8081",
-              "path": [
-                "api",
-                "productos",
-                "1"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "descontar stock",
-          "request": {
-            "method": "PATCH",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"cambio\": -2\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://localhost:8081/api/productos/1/stock",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8081",
-              "path": [
-                "api",
-                "productos",
-                "1",
-                "stock"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "eliminar",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8081/api/productos/1",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8081",
-              "path": [
-                "api",
-                "productos",
-                "1"
-              ]
-            }
-          },
-          "response": []
-        }
-      ]
+      "key": "productosUrl",
+      "value": "http://localhost:8081",
+      "type": "string"
     },
     {
-      "name": "Usuarios",
+      "key": "pedidosUrl",
+      "value": "http://localhost:8082",
+      "type": "string"
+    },
+    {
+      "key": "usuariosUrl",
+      "value": "http://localhost:8083",
+      "type": "string"
+    },
+    {
+      "key": "adminAlias",
+      "value": "admin",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "admin",
+      "type": "string"
+    },
+    {
+      "key": "clientAlias",
+      "value": "cliente",
+      "type": "string"
+    },
+    {
+      "key": "clientPassword",
+      "value": "cliente",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clientToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "clientId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qaUsuarioId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qaAlias",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qaPassword",
+      "value": "QAFrutos2026!",
+      "type": "string"
+    },
+    {
+      "key": "productoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "productoFotoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "fotoVersion",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "pedidoId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "precioEsperado",
+      "value": "1000",
+      "type": "string"
+    },
+    {
+      "key": "productoCodigo",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "compraClave",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "movimientoClave",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "compraInternaClave",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "stockServiceToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 Preparación",
+      "description": "Configurar las URLs locales y ejecutar ambos logins. Los tokens solo viven en variables locales. Registro crea una cuenta sintética opcional; no cambia el cliente demo.",
       "item": [
         {
-          "name": "nuevo usu",
+          "name": "Login administrador",
           "request": {
             "method": "POST",
-            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usuariosUrl}}/api/usuarios/login",
+              "host": [
+                "{{usuariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "login"
+              ]
+            },
+            "description": "Login administrador. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"nombre\": \"Fabian Cornejo\",\r\n  \"alias\": \"WANTAN\",\r\n  \"correo\": \"wantansin@correo.cl\",\r\n  \"telefono\": \"+56 9 8445 4231\",\r\n  \"direccion\": \"Tiltil\",\r\n  \"contrasena\": \"clave123\"\r\n}",
+              "raw": "{\n  \"alias\": \"{{adminAlias}}\",\n  \"contrasena\": \"{{adminPassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login correcto',()=>pm.response.to.have.status(200));if(pm.response.code===200){const r=pm.response.json();pm.collectionVariables.set('adminToken',r.accessToken);pm.collectionVariables.set('adminId',String(r.usuario.id));pm.test('Rol esperado',()=>pm.expect(r.usuario.rol).to.eql('ADMIN'));}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login cliente",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
             },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "http://localhost:8083/api/usuarios/registro",
-              "protocol": "http",
+              "raw": "{{usuariosUrl}}/api/usuarios/login",
               "host": [
-                "localhost"
+                "{{usuariosUrl}}"
               ],
-              "port": "8083",
+              "path": [
+                "api",
+                "usuarios",
+                "login"
+              ]
+            },
+            "description": "Login cliente. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"alias\": \"{{clientAlias}}\",\n  \"contrasena\": \"{{clientPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login correcto',()=>pm.response.to.have.status(200));if(pm.response.code===200){const r=pm.response.json();pm.collectionVariables.set('clientToken',r.accessToken);pm.collectionVariables.set('clientId',String(r.usuario.id));pm.test('Rol esperado',()=>pm.expect(r.usuario.rol).to.eql('CLIENTE'));}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Registrar cliente QA",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usuariosUrl}}/api/usuarios/registro",
+              "host": [
+                "{{usuariosUrl}}"
+              ],
               "path": [
                 "api",
                 "usuarios",
                 "registro"
               ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "listar usuarios",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8083/api/usuarios",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8083",
-              "path": [
-                "api",
-                "usuarios"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "editar perfil",
-          "request": {
-            "method": "PUT",
-            "header": [],
+            },
+            "description": "Registrar cliente QA. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
             "body": {
               "mode": "raw",
-              "raw": "{\"nombre\":\"Fabian C.\",\"correo\":\"wantan@correo.cl\",\"telefono\":\"+56 9 1111 2222\",\"direccion\":\"HUERTOKIO\"}",
+              "raw": "{\n  \"nombre\": \"Cliente ficticio Postman\",\n  \"alias\": \"{{qaAlias}}\",\n  \"correo\": \"{{qaAlias}}@example.test\",\n  \"telefono\": \"912345678\",\n  \"direccion\": \"Calle ficticia 100\",\n  \"contrasena\": \"{{qaPassword}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.collectionVariables.get('qaAlias'))pm.collectionVariables.set('qaAlias','qa_pm_'+Date.now().toString(36));"
+                ]
+              }
             },
-            "url": {
-              "raw": "http://localhost:8083/api/usuarios/2",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8083",
-              "path": [
-                "api",
-                "usuarios",
-                "2"
-              ]
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Registro creado',()=>pm.response.to.have.status(201));if(pm.response.code===201)pm.collectionVariables.set('qaUsuarioId',String(pm.response.json().id));"
+                ]
+              }
             }
-          },
-          "response": []
-        },
-        {
-          "name": "eliminar usuario",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8083/api/usuarios/2",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8083",
-              "path": [
-                "api",
-                "usuarios",
-                "2"
-              ]
-            }
-          },
-          "response": []
+          ]
         }
       ]
     },
     {
-      "name": "Pedidos",
+      "name": "01 Usuarios",
+      "description": "La edición de este ejemplo utiliza exclusivamente qaUsuarioId obtenido al registrar la cuenta QA.",
       "item": [
         {
-          "name": "crear pedido",
-          "request": {
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"usuarioId\": 3,\r\n  \"items\": [\r\n    { \"productoId\": 1, \"cantidad\": 1 }\r\n  ]\r\n}\r\n",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://localhost:8082/api/pedidos",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8082",
-              "path": [
-                "api",
-                "pedidos"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "obtener todos",
+          "name": "Listar usuarios",
           "request": {
             "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8082/api/pedidos",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8082",
-              "path": [
-                "api",
-                "pedidos"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "obtener por id",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8082/api/pedidos/1",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8082",
-              "path": [
-                "api",
-                "pedidos",
-                "1"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "filtrar",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8082/api/pedidos?estado=PENDIENTE_VALIDACION",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8082",
-              "path": [
-                "api",
-                "pedidos"
-              ],
-              "query": [
+            "auth": {
+              "type": "bearer",
+              "bearer": [
                 {
-                  "key": "estado",
-                  "value": "PENDIENTE_VALIDACION"
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
                 }
               ]
-            }
+            },
+            "header": [],
+            "url": {
+              "raw": "{{usuariosUrl}}/api/usuarios",
+              "host": [
+                "{{usuariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios"
+              ]
+            },
+            "description": "Listar usuarios. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
           },
-          "response": []
+          "event": []
         },
         {
-          "name": "avanzar estado",
+          "name": "Consultar perfil propio",
           "request": {
-            "method": "PATCH",
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
             "header": [],
+            "url": {
+              "raw": "{{usuariosUrl}}/api/usuarios/{{clientId}}",
+              "host": [
+                "{{usuariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "{{clientId}}"
+              ]
+            },
+            "description": "Consultar perfil propio. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"clientId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Editar perfil QA",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{usuariosUrl}}/api/usuarios/{{qaUsuarioId}}",
+              "host": [
+                "{{usuariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "{{qaUsuarioId}}"
+              ]
+            },
+            "description": "Editar perfil QA. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
             "body": {
               "mode": "raw",
-              "raw": "{\"estado\":\"CONFIRMADO\"}",
+              "raw": "{\n  \"nombre\": \"Cliente QA editado\",\n  \"correo\": \"{{qaAlias}}@example.test\",\n  \"telefono\": \"912345678\",\n  \"direccion\": \"Dirección ficticia QA\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
-            },
-            "url": {
-              "raw": "http://localhost:8082/api/pedidos/1/estado",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8082",
-              "path": [
-                "api",
-                "pedidos",
-                "1",
-                "estado"
-              ]
             }
           },
-          "response": []
-        },
-        {
-          "name": "eliminar pedido",
-          "request": {
-            "method": "DELETE",
-            "header": [],
-            "url": {
-              "raw": "http://localhost:8082/api/pedidos/2",
-              "protocol": "http",
-              "host": [
-                "localhost"
-              ],
-              "port": "8082",
-              "path": [
-                "api",
-                "pedidos",
-                "2"
-              ]
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"qaUsuarioId\", \"qaAlias\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
             }
-          },
-          "response": []
+          ]
         }
       ]
+    },
+    {
+      "name": "02 Catálogo",
+      "description": "Crear el producto QA antes de consultar o editar por ID. La ficha PUT conserva stock; ajustes se hacen por movimiento.",
+      "item": [
+        {
+          "name": "Crear producto QA",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "description": "Crear producto QA. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Producto QA Postman\",\n  \"codigo\": \"{{productoCodigo}}\",\n  \"categoria\": \"Frutos secos\",\n  \"descripcion\": \"Dato ficticio creado expresamente para pruebas\",\n  \"presentacion\": \"Bolsa de 500 g\",\n  \"precio\": 1000,\n  \"stock\": 10,\n  \"stockMinimo\": 2,\n  \"disponible\": true,\n  \"imagenUrl\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.collectionVariables.get('productoCodigo'))pm.collectionVariables.set('productoCodigo','QA-PM-'+Date.now().toString(36).toUpperCase());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Respuesta correcta',()=>pm.expect(pm.response.code).to.be.oneOf([200,201])); if([200,201].includes(pm.response.code)){const p=pm.response.json();pm.collectionVariables.set('productoId',String(p.id));pm.collectionVariables.set('precioEsperado',String(p.precio));}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar catálogo",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos"
+              ]
+            },
+            "description": "Listar catálogo. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": []
+        },
+        {
+          "name": "Consultar producto",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/{{productoId}}",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "description": "Consultar producto. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"productoId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar stock bajo",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/stock-bajo",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "stock-bajo"
+              ]
+            },
+            "description": "Consultar stock bajo. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": []
+        },
+        {
+          "name": "Editar ficha conservando stock",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/{{productoId}}",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "description": "Editar ficha conservando stock. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Producto QA Postman\",\n  \"codigo\": \"{{productoCodigo}}\",\n  \"categoria\": \"Frutos secos\",\n  \"descripcion\": \"Ficha editada desde Postman; el servidor conserva stock\",\n  \"presentacion\": \"Bolsa de 500 g\",\n  \"precio\": 1000,\n  \"stock\": 10,\n  \"stockMinimo\": 2,\n  \"disponible\": true,\n  \"imagenUrl\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"productoId\", \"productoCodigo\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 Movimientos recuperables",
+      "description": "Repetir POST conserva UUID y cuerpo. GET solo consulta. Para una intención nueva, limpiar movimientoClave de forma explícita después de revisar el resultado final.",
+      "item": [
+        {
+          "name": "Registrar o continuar el mismo movimiento",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/movimientos-stock/{{movimientoClave}}",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "movimientos-stock",
+                "{{movimientoClave}}"
+              ]
+            },
+            "description": "Registrar o continuar el mismo movimiento. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productoId\": {{productoId}},\n  \"cambio\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"productoId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }",
+                  "if(!pm.collectionVariables.get('movimientoClave'))pm.collectionVariables.set('movimientoClave',pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Comprobante de movimiento',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar movimiento sin reenviar",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/movimientos-stock/{{movimientoClave}}",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "movimientos-stock",
+                "{{movimientoClave}}"
+              ]
+            },
+            "description": "Consultar movimiento sin reenviar. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"movimientoClave\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 Pedidos y cancelaciones",
+      "description": "Elegir UNA ruta para el pedido: cancelarlo pendiente o avanzar estados. Si se confirma, la cancelación debe rechazarse. No ejecutar esta carpeta completa esperando que todos los caminos contradictorios sean exitosos. Un 200 puede contener estado RECHAZADA/EN_REVISION. No limpiar compraClave ante timeout.",
+      "item": [
+        {
+          "name": "Crear o continuar la misma compra",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{compraClave}}"
+              }
+            ],
+            "url": {
+              "raw": "{{pedidosUrl}}/api/pedidos",
+              "host": [
+                "{{pedidosUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "description": "Crear o continuar la misma compra. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{clientId}},\n  \"items\": [\n    {\n      \"productoId\": {{productoId}},\n      \"cantidad\": 1,\n      \"precioEsperado\": {{precioEsperado}}\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"clientId\", \"productoId\", \"precioEsperado\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }",
+                  "if(!pm.collectionVariables.get('compraClave'))pm.collectionVariables.set('compraClave',pm.variables.replaceIn('{{$guid}}'));",
+                  "pm.request.headers.upsert({key:'Idempotency-Key',value:pm.collectionVariables.get('compraClave')});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Resultado de compra recibido',()=>pm.response.to.have.status(200));if(pm.response.code===200){const r=pm.response.json();pm.test('Estado conocido',()=>pm.expect(['COMPLETADA','RECHAZADA','EN_REVISION','FINALIZADA_SIN_PEDIDO']).to.include(r.estado));if(r.pedido)pm.collectionVariables.set('pedidoId',String(r.pedido.id));}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar resultado del intento",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{pedidosUrl}}/api/pedidos/solicitudes/{{compraClave}}",
+              "host": [
+                "{{pedidosUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "solicitudes",
+                "{{compraClave}}"
+              ]
+            },
+            "description": "Consultar resultado del intento. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"compraClave\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar pedidos del administrador",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{pedidosUrl}}/api/pedidos",
+              "host": [
+                "{{pedidosUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos"
+              ]
+            },
+            "description": "Listar pedidos del administrador. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": []
+        },
+        {
+          "name": "Consultar pedido propio",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{pedidosUrl}}/api/pedidos/{{pedidoId}}",
+              "host": [
+                "{{pedidosUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}"
+              ]
+            },
+            "description": "Consultar pedido propio. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"pedidoId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar pedidos propios",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{pedidosUrl}}/api/pedidos/usuario/{{clientId}}",
+              "host": [
+                "{{pedidosUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "usuario",
+                "{{clientId}}"
+              ]
+            },
+            "description": "Listar pedidos propios. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"clientId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Avanzar un estado como administrador",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{pedidosUrl}}/api/pedidos/{{pedidoId}}/estado",
+              "host": [
+                "{{pedidosUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}",
+                "estado"
+              ]
+            },
+            "description": "Avanzar un estado como administrador. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"CONFIRMADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"pedidoId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consultar cancelación sin iniciarla",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{pedidosUrl}}/api/pedidos/{{pedidoId}}/cancelacion",
+              "host": [
+                "{{pedidosUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}",
+                "cancelacion"
+              ]
+            },
+            "description": "Consultar cancelación sin iniciarla. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"pedidoId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Solicitar o continuar cancelación",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{pedidosUrl}}/api/pedidos/{{pedidoId}}/cancelacion",
+              "host": [
+                "{{pedidosUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}",
+                "cancelacion"
+              ]
+            },
+            "description": "Solicitar o continuar cancelación. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"pedidoId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE de compatibilidad usa cancelación",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{pedidosUrl}}/api/pedidos/{{pedidoId}}",
+              "host": [
+                "{{pedidosUrl}}"
+              ],
+              "path": [
+                "api",
+                "pedidos",
+                "{{pedidoId}}"
+              ]
+            },
+            "description": "DELETE de compatibilidad usa cancelación. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"pedidoId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 Fotografías",
+      "description": "Seleccionar manualmente un JPG/PNG en foto, en ambas solicitudes multipart. La parte producto es JSON. El producto con foto usa un ID independiente.",
+      "item": [
+        {
+          "name": "Crear producto con foto JPG o PNG",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/con-foto",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "con-foto"
+              ]
+            },
+            "description": "Crear producto con foto JPG o PNG. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "producto",
+                  "type": "text",
+                  "value": "{\"nombre\": \"Producto QA Postman\", \"codigo\": \"{{productoCodigo}}-F\", \"categoria\": \"Frutos secos\", \"descripcion\": \"Dato ficticio creado expresamente para pruebas\", \"presentacion\": \"Bolsa de 500 g\", \"precio\": 1000, \"stock\": 10, \"stockMinimo\": 2, \"disponible\": true, \"imagenUrl\": null}",
+                  "contentType": "application/json"
+                },
+                {
+                  "key": "foto",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(!pm.collectionVariables.get('productoCodigo'))pm.collectionVariables.set('productoCodigo','QA-PM-'+Date.now().toString(36).toUpperCase());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Respuesta correcta',()=>pm.expect(pm.response.code).to.be.oneOf([200,201])); if([200,201].includes(pm.response.code)){const p=pm.response.json();pm.collectionVariables.set('productoFotoId',String(p.id));pm.collectionVariables.set('precioEsperado',String(p.precio));}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar producto y foto",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/{{productoFotoId}}/con-foto",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoFotoId}}",
+                "con-foto"
+              ]
+            },
+            "description": "Actualizar producto y foto. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "producto",
+                  "type": "text",
+                  "value": "{\"nombre\": \"Producto QA Postman\", \"codigo\": \"{{productoCodigo}}-F\", \"categoria\": \"Frutos secos\", \"descripcion\": \"Dato ficticio creado expresamente para pruebas\", \"presentacion\": \"Bolsa de 500 g\", \"precio\": 1000, \"stock\": 10, \"stockMinimo\": 2, \"disponible\": true, \"imagenUrl\": null}",
+                  "contentType": "application/json"
+                },
+                {
+                  "key": "foto",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"productoFotoId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if(pm.response.code===200){const p=pm.response.json();if(p.imagenUrl)pm.collectionVariables.set('fotoVersion',p.imagenUrl.split('/').pop());}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Descargar foto versionada con JWT",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{clientToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/{{productoFotoId}}/foto/{{fotoVersion}}",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoFotoId}}",
+                "foto",
+                "{{fotoVersion}}"
+              ]
+            },
+            "description": "Descargar foto versionada con JWT. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"productoFotoId\", \"fotoVersion\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 Solo servicio interno",
+      "description": "No pertenece a Android. Solicitudes omitidas mientras stockServiceToken esté vacío. No ejecutar contra bases compartidas; solo bajo responsabilidad del equipo en entorno aislado.",
+      "item": [
+        {
+          "name": "PATCH interno de compatibilidad",
+          "request": {
+            "method": "PATCH",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Oyl-Service-Token",
+                "value": "{{stockServiceToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/{{productoId}}/stock",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}",
+                "stock"
+              ]
+            },
+            "description": "PATCH interno de compatibilidad. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cambio\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"productoId\", \"stockServiceToken\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compra de inventario interna",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Oyl-Service-Token",
+                "value": "{{stockServiceToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/compras-stock",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "compras-stock"
+              ]
+            },
+            "description": "Compra de inventario interna. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operacion\": \"compra:{{clientId}}:{{compraInternaClave}}\",\n  \"items\": [\n    {\n      \"productoId\": {{productoId}},\n      \"cantidad\": 1,\n      \"precioEsperado\": {{precioEsperado}}\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"productoId\", \"clientId\", \"stockServiceToken\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }",
+                  "if(!pm.collectionVariables.get('compraInternaClave'))pm.collectionVariables.set('compraInternaClave',pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Devolución interna de pedido",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Oyl-Service-Token",
+                "value": "{{stockServiceToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/devoluciones-stock",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "devoluciones-stock"
+              ]
+            },
+            "description": "Devolución interna de pedido. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"operacion\": \"devolucion:pedido:{{pedidoId}}\",\n  \"items\": [\n    {\n      \"productoId\": {{productoId}},\n      \"cantidad\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"pedidoId\", \"productoId\", \"stockServiceToken\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 Bajas de datos QA",
+      "description": "Ejecutar al final y revisar primero IDs. No usa IDs 1 o 2 por defecto ni elimina al administrador.",
+      "item": [
+        {
+          "name": "Retirar producto QA de catálogo",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{productosUrl}}/api/productos/{{productoId}}",
+              "host": [
+                "{{productosUrl}}"
+              ],
+              "path": [
+                "api",
+                "productos",
+                "{{productoId}}"
+              ]
+            },
+            "description": "Retirar producto QA de catálogo. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"productoId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar únicamente la cuenta QA registrada",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{usuariosUrl}}/api/usuarios/{{qaUsuarioId}}",
+              "host": [
+                "{{usuariosUrl}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "{{qaUsuarioId}}"
+              ]
+            },
+            "description": "Eliminar únicamente la cuenta QA registrada. Ejecutar únicamente sobre registros de demostración. Ver precondiciones de la carpeta."
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const faltan=[\"qaUsuarioId\"].filter(k=>!pm.collectionVariables.get(k));",
+                  "if(faltan.length){ console.warn('Solicitud omitida; completar: '+faltan.join(', ')); pm.execution.skipRequest(); }"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('El servicio no devuelve un error 5xx',()=>pm.expect(pm.response.code).to.be.below(500));"
+        ]
+      }
     }
   ]
 }
